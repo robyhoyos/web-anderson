@@ -77,7 +77,8 @@ def tarjeta(c,p):
         n=c.strip('/').split('/')[-1]; shutil.copy(c+'login.jpg',f'sitio/img/{n}.jpg'); img=f'<img src="img/{n}.jpg" alt="Inicio de sesión de {p["nombre"]}" loading="lazy">'
     tec=', '.join((['Android'] if p.get('tipo')=='android' else [])+p['tecnologias'].split(', ')[:3])+(' y app Android' if p['nombre']=='Ransound' else '')
     return f'<div class="c{" mini" if img else ""}">{img}<h3>{p["nombre"]}</h3><div class="f">{tec}</div><p>{p["lema"]}</p></div>'
-apps_info.sort(key=lambda x:not os.path.exists(x[0]+'login.jpg'))
+orden=['01-valientes','02-quality','04-hotel']
+apps_info.sort(key=lambda x:(orden.index(x[0].split('/')[1]) if x[0].split('/')[1] in orden else 9, not os.path.exists(x[0]+'login.jpg')))
 cv+=sec('Proyectos','','<div class="g g4">'+''.join(tarjeta(c,p) for c,p in apps_info)+'</div>')
 cv+=sec('Habilidades','','<div class="g g4">'+card('Interfaz','React, Next.js, TypeScript, Angular, Astro')+card('Servidor y datos','Node.js, Spring Boot, PostgreSQL, Supabase, SQLite')+card('Escritorio y móvil','Electron, Kotlin, Android')+card('Herramientas','Git, GitHub, Docker, Scrum, IA aplicada')+'</div>')
 cv+=sec('Formación','','<div class="g g3">'+card('Ingeniería de Sistemas','Universidad del Cauca','2018 a la fecha, pendiente trabajo de grado')+card('Bachiller técnico','Con diploma en Electricidad. I.E. Francisco de Paula Santander, El Tambo, Cauca.','2008')+card('Publicación y cursos','Coautor de un artículo de la tesis (JIISIC 2026). CCNA: Introducción a las redes (Cisco), Scrum, Apache Kafka y XI Congreso Colombiano de Computación.')+card('Idiomas','Español nativo. Inglés B1, intermedio.')+'</div>').replace('g g3','g g4')

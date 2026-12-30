@@ -1,7 +1,7 @@
 nombre: Valientes de David
 tipo: web
 etiqueta: PWA
-lema: La comunidad de un grupo juvenil, en el celular.
+lema: Aplicación para una comunidad cristiana de jóvenes.
 que: Muros por generación, mensajes, reuniones con asistencia y reportes PDF, y verificación de cuentas de menores por un líder.
 aporte: Diseño y desarrollo de la aplicación, la base de datos y el despliegue.
 arquitectura: Celular (PWA) > Next.js en Render > Supabase con reglas por fila

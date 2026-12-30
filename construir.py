@@ -12,12 +12,14 @@ def botones(a):
 def chips(a):
     return '<ul class="chips">' + ''.join(f'<li>{e(x.strip())}</li>' for x in a['tecnologias'].split(',')) + '</ul>'
 
-grandes, chicas = '', ''
+grandes, chicas, moviles = '', '', ''
 for carpeta in sorted(glob.glob('proyectos/*/')):
     a = leer(carpeta + 'info.md'); n = os.path.basename(carpeta[:-1])
     estilo = f'--f:{a.get("fondo","#fff")};--t:{a.get("texto","#0E1726")};--a:{a.get("acento","#1D5FE0")}'
     if a.get('formato') != 'destacada':
-        chicas += f'<article class="mini" style="{estilo}"><h3>{e(a["nombre"])}</h3><p class="lema">{e(a["lema"])}</p><p>{e(a["que"])}</p>{chips(a)}{botones(a)}</article>'
+        mini = f'<article class="mini" style="{estilo}"><h3>{e(a["nombre"])}</h3><p class="lema">{e(a["lema"])}</p><p>{e(a["que"])}</p>{chips(a)}{botones(a)}</article>'
+        if a['tipo'] == 'android': moviles += mini
+        else: chicas += mini
         continue
     fotos = []
     for f in sorted(glob.glob(carpeta + 'capturas/*.png')):
@@ -80,6 +82,7 @@ open('sitio/index.html', 'w', encoding='utf-8').write(f'''<!doctype html><html l
 <div class="caja hero"><div><h1>{e(p['titulo'])}</h1><p class="rol">{e(p['rol'])}</p><a class="btn lleno" href="#proyectos">Ver mis proyectos</a><a class="btn" href="{e(p['linkedin'])}" target="_blank" rel="noopener">Mi LinkedIn</a></div>
 <div><div id="giro" tabindex="0" role="img" aria-label="Carro en 3D con dos daños marcados; arrastra o usa las flechas para girarlo"></div><p class="pie">Arrástralo. Es el visor de daños que programé para Quality 323.</p></div></div></header>
 <main><div id="proyectos" class="caja"><h2>Proyectos</h2></div>{grandes}
+<div class="caja"><h2>Aplicaciones Android</h2><div class="tres">{moviles}</div></div>
 <div class="caja"><h2>Aplicaciones de escritorio</h2><div class="tres">{chicas}</div></div>
 <div id="habilidades" class="caja"><h2>Con qué trabajo</h2>{hab}</div></main>
 <footer id="contacto"><div class="caja"><h2>¿Buscas a alguien que lleve una idea hasta la pantalla?</h2><p>{e(p['correo'])}</p><a class="btn lleno" href="mailto:{e(p['correo'])}">Escríbeme</a><a class="btn" href="{e(p['linkedin'])}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="{e(p['github'])}" target="_blank" rel="noopener">GitHub</a></div></footer>

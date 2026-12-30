@@ -1,7 +1,7 @@
 nombre: Hotel Jardín Plaza
 tipo: escritorio
 etiqueta: Escritorio
-lema: La operación diaria de un hotel.
+lema: Habitaciones, clientes, acceso por roles, cuadres diarios de caja y minibar, limpieza, pagos y nómina.
 que: Gestiona habitaciones e información de clientes, con inicio de sesión por roles. Informes diarios de cuadre de caja y minibar, control de los días de limpieza, pagos y nómina, y reportes en PDF y Excel.
 aporte: 
 arquitectura: 

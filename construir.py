@@ -75,9 +75,9 @@ def tarjeta(c,p):
     img=''
     if os.path.exists(c+'login.jpg'):
         n=c.strip('/').split('/')[-1]; shutil.copy(c+'login.jpg',f'sitio/img/{n}.jpg'); img=f'<img src="img/{n}.jpg" alt="Inicio de sesión de {p["nombre"]}" loading="lazy">'
-    tec=', '.join((['Android'] if p.get('tipo')=='android' else [])+p['tecnologias'].split(', ')[:3])+(' y app Android' if p['nombre']=='Ransound' else '')
+    tec=', '.join((['Android'] if p.get('tipo')=='android' else [])+p['tecnologias'].split(', ')[:3])+(' y app Android' if p['nombre'] in ('Ransound','AP Wallet') else '')
     return f'<div class="c{" mini" if img else ""}">{img}<h3>{p["nombre"]}</h3><div class="f">{tec}</div><p>{p["lema"]}</p></div>'
-orden=['01-valientes','02-quality','04-hotel']
+orden=['01-valientes','02-quality','04-hotel','08-ap-wallet']
 apps_info.sort(key=lambda x:(orden.index(x[0].split('/')[1]) if x[0].split('/')[1] in orden else 9, not os.path.exists(x[0]+'login.jpg')))
 cv+=sec('Proyectos','','<div class="g g4">'+''.join(tarjeta(c,p) for c,p in apps_info)+'</div>')
 cv+=sec('Habilidades','','<div class="g g4">'+card('Interfaz','React, Next.js, TypeScript, Angular, Astro')+card('Servidor y datos','Node.js, Spring Boot, PostgreSQL, Supabase, SQLite')+card('Escritorio y móvil','Electron, Kotlin, Android')+card('Herramientas','Git, GitHub, Docker, Scrum, IA aplicada')+'</div>')
